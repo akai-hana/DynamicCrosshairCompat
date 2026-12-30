@@ -1,0 +1,18 @@
+[
+  {
+    "modid": "dynamiccrosshaircompat",
+    "name": "Dynamic Crosshair Compat",
+    "description": "Mod compatibility add-on for the Minecraft 1.7.10 Forge backport of Dynamic Crosshair.",
+    "version": "${version}",
+    "mcversion": "1.7.10",
+    "url": "https://github.com/Crendgrim/DynamicCrosshairCompat",
+    "updateUrl": "",
+    "authorList": ["Crendgrim", "akai-hana"],
+    "credits": "1.7.10 compatibility backport by akai-hana",
+    "logoFile": "assets/dynamiccrosshaircompat/icon.png",
+    "screenshots": [],
+    "parent": "",
+    "useDependencyInformation": true,
+    "dependencies": ["dynamiccrosshair"]
+  }
+]
