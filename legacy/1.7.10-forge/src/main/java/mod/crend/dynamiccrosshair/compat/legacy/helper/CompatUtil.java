@@ -1,4 +1,4 @@
-package mod.crend.dynamiccrosshair.compat.legacy;
+package mod.crend.dynamiccrosshair.compat.legacy.helper;
 
 import mod.crend.dynamiccrosshair.impl.CrosshairContext;
 import net.minecraft.block.Block;
@@ -8,23 +8,26 @@ import net.minecraft.tileentity.TileEntity;
 
 import java.util.Locale;
 
-final class CompatUtil {
+/**
+ * Reflection-free helpers for matching 1.7.10 mod content by class, interface, registry id and tile entity.
+ */
+public final class CompatUtil {
     private CompatUtil() {
     }
 
-    static String className(Object object) {
+    public static String className(Object object) {
         return object == null ? "" : object.getClass().getName();
     }
 
-    static String simpleName(Object object) {
+    public static String simpleName(Object object) {
         return object == null ? "" : object.getClass().getSimpleName();
     }
 
-    static String lowerSimpleName(Object object) {
+    public static String lowerSimpleName(Object object) {
         return simpleName(object).toLowerCase(Locale.ROOT);
     }
 
-    static boolean hasType(Object object, String... typeNames) {
+    public static boolean hasType(Object object, String... typeNames) {
         if (object == null || typeNames == null) return false;
         Class<?> type = object.getClass();
         while (type != null) {
@@ -39,20 +42,7 @@ final class CompatUtil {
         return false;
     }
 
-    private static boolean hasType(Class<?> type, String... typeNames) {
-        while (type != null) {
-            for (String name : typeNames) {
-                if (type.getName().equals(name)) return true;
-            }
-            for (Class<?> implemented : type.getInterfaces()) {
-                if (hasType(implemented, typeNames)) return true;
-            }
-            type = type.getSuperclass();
-        }
-        return false;
-    }
-
-    static boolean implementsAny(Object object, String... interfaceNames) {
+    public static boolean implementsAny(Object object, String... interfaceNames) {
         if (object == null || interfaceNames == null) return false;
         return implementsAny(object.getClass(), interfaceNames);
     }
@@ -70,7 +60,7 @@ final class CompatUtil {
         return false;
     }
 
-    static boolean isWrench(ItemStack stack) {
+    public static boolean isWrench(ItemStack stack) {
         if (stack == null) return false;
         if (implementsAny(stack.getItem(),
                 "buildcraft.api.tools.IToolWrench",
@@ -83,21 +73,13 @@ final class CompatUtil {
         return simple.contains("wrench") || simple.contains("crowbar");
     }
 
-    static boolean isModded(CrosshairContext ctx, String... classPrefixes) {
-        String name = className(ctx.stack == null ? null : ctx.stack.getItem());
-        for (String prefix : classPrefixes) {
-            if (name.startsWith(prefix)) return true;
-        }
-        return false;
-    }
-
-    static boolean isInventoryTile(CrosshairContext ctx) {
+    public static boolean isInventoryTile(CrosshairContext ctx) {
         if (ctx.world == null || ctx.block == null) return false;
         TileEntity tile = ctx.world.getTileEntity(ctx.x, ctx.y, ctx.z);
         return tile instanceof IInventory;
     }
 
-    static boolean isBlockNamed(CrosshairContext ctx, String... names) {
+    public static boolean isBlockNamed(CrosshairContext ctx, String... names) {
         if (ctx.block == null) return false;
         String simple = simpleName(ctx.block);
         for (String name : names) {
@@ -106,7 +88,7 @@ final class CompatUtil {
         return false;
     }
 
-    static boolean isItemNamed(CrosshairContext ctx, String... names) {
+    public static boolean isItemNamed(CrosshairContext ctx, String... names) {
         if (ctx.stack == null) return false;
         String simple = simpleName(ctx.stack.getItem());
         for (String name : names) {
@@ -115,7 +97,7 @@ final class CompatUtil {
         return false;
     }
 
-    static boolean simpleContains(Object object, String... parts) {
+    public static boolean simpleContains(Object object, String... parts) {
         String simple = lowerSimpleName(object);
         for (String part : parts) {
             if (simple.contains(part.toLowerCase(Locale.ROOT))) return true;
@@ -123,7 +105,7 @@ final class CompatUtil {
         return false;
     }
 
-    static boolean idContains(CrosshairContext ctx, String... parts) {
+    public static boolean idContains(CrosshairContext ctx, String... parts) {
         if (ctx.stack == null) return false;
         String id = CrosshairContext.itemId(ctx.stack).toLowerCase(Locale.ROOT);
         for (String part : parts) {
@@ -132,7 +114,7 @@ final class CompatUtil {
         return false;
     }
 
-    static boolean blockIdContains(CrosshairContext ctx, String... parts) {
+    public static boolean blockIdContains(CrosshairContext ctx, String... parts) {
         if (ctx.block == null) return false;
         String id = CrosshairContext.blockId(ctx.block).toLowerCase(Locale.ROOT);
         for (String part : parts) {
@@ -141,15 +123,15 @@ final class CompatUtil {
         return false;
     }
 
-    static boolean blockClassStartsWith(Block block, String prefix) {
+    public static boolean blockClassStartsWith(Block block, String prefix) {
         return block != null && block.getClass().getName().startsWith(prefix);
     }
 
-    static boolean itemClassStartsWith(ItemStack stack, String prefix) {
+    public static boolean itemClassStartsWith(ItemStack stack, String prefix) {
         return stack != null && stack.getItem().getClass().getName().startsWith(prefix);
     }
 
-    static boolean isLivingEntity(Object entity) {
+    public static boolean isLivingEntity(Object entity) {
         return entity instanceof net.minecraft.entity.EntityLivingBase;
     }
 }
