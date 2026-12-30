@@ -29,7 +29,10 @@ public final class CompatUtil {
 
     public static boolean hasType(Object object, String... typeNames) {
         if (object == null || typeNames == null) return false;
-        Class<?> type = object.getClass();
+        return hasType(object.getClass(), typeNames);
+    }
+
+    private static boolean hasType(Class<?> type, String... typeNames) {
         while (type != null) {
             for (String name : typeNames) {
                 if (type.getName().equals(name)) return true;
